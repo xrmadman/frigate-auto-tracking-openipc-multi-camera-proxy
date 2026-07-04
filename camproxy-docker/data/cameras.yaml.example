@@ -1,0 +1,148 @@
+# Camproxy camera configuration.
+#
+# This file supports environment variables such as ${KITCHEN_IP}. Values come
+# from ../.env when running through docker compose.
+#
+# Common tuning notes:
+# - rel_* settings affect Frigate RelativeMove tracking commands.
+# - cont_* settings affect manual/continuous pan-tilt buttons.
+# - abs_chunk_* settings affect parking and absolute moves.
+# - Smaller step values make each command finish sooner and reduce delayed
+#   tracking corrections.
+# - Larger step values move farther per command but can make Frigate wait too
+#   long and drop/queue corrections.
+# - invert_pan/invert_tilt should normally be false if the camera's gpio-motors
+#   config has pan_motor_invert/tilt_motor_invert set correctly.
+
+cameras:
+  - name: kitchen
+    enabled: true
+    camera_ip: ${KITCHEN_IP}
+    camera_user: ${CAMERA_USER}
+    camera_pass: ${CAMERA_PASS}
+    proxy_ip: ${PROXY_IP}
+    listen_host: 0.0.0.0
+    listen_port: ${KITCHEN_PORT}
+    preset_name: parking
+    motor_backend: run.cgi
+    pan_min: 0
+    pan_max: 615
+    pan_center: 307
+    tilt_min: 0
+    tilt_max: 180
+    tilt_center: 140
+    rel_deadband: 0.05
+    rel_pan_scale: ${TRACK_REL_PAN_SCALE}
+    rel_tilt_scale: ${TRACK_REL_TILT_SCALE}
+    rel_pan_max_step: ${TRACK_REL_PAN_MAX_STEP}
+    rel_tilt_max_step: ${TRACK_REL_TILT_MAX_STEP}
+    cont_pan_step: ${TRACK_CONT_PAN_STEP}
+    cont_tilt_step: ${TRACK_CONT_TILT_STEP}
+    default_speed: ${DEFAULT_SPEED}
+    abs_chunk_pan: ${PARK_ABS_CHUNK_PAN}
+    abs_chunk_tilt: ${PARK_ABS_CHUNK_TILT}
+    command_timeout: 10.0
+    home_timeout: 180.0
+    parking_strategy: chunked
+    log_level: debug
+    invert_pan: false
+    invert_tilt: false
+
+  - name: driveway
+    enabled: true
+    camera_ip: ${DRIVEWAY_IP}
+    camera_user: ${CAMERA_USER}
+    camera_pass: ${CAMERA_PASS}
+    proxy_ip: ${PROXY_IP}
+    listen_host: 0.0.0.0
+    listen_port: ${DRIVEWAY_PORT}
+    preset_name: parking
+    motor_backend: run.cgi
+    pan_min: 0
+    pan_max: 615
+    pan_center: 307
+    tilt_min: 0
+    tilt_max: 180
+    tilt_center: 140
+    rel_deadband: 0.05
+    rel_pan_scale: ${TRACK_REL_PAN_SCALE}
+    rel_tilt_scale: ${TRACK_REL_TILT_SCALE}
+    rel_pan_max_step: ${TRACK_REL_PAN_MAX_STEP}
+    rel_tilt_max_step: ${TRACK_REL_TILT_MAX_STEP}
+    cont_pan_step: ${TRACK_CONT_PAN_STEP}
+    cont_tilt_step: ${TRACK_CONT_TILT_STEP}
+    default_speed: ${DEFAULT_SPEED}
+    abs_chunk_pan: ${PARK_ABS_CHUNK_PAN}
+    abs_chunk_tilt: ${PARK_ABS_CHUNK_TILT}
+    command_timeout: 10.0
+    home_timeout: 180.0
+    parking_strategy: chunked
+    log_level: debug
+    invert_pan: false
+    invert_tilt: false
+
+  - name: livingroom
+    enabled: true
+    camera_ip: ${LIVINGROOM_IP}
+    camera_user: ${CAMERA_USER}
+    camera_pass: ${CAMERA_PASS}
+    proxy_ip: ${PROXY_IP}
+    listen_host: 0.0.0.0
+    listen_port: ${LIVINGROOM_PORT}
+    preset_name: parking
+    motor_backend: run.cgi
+    pan_min: 0
+    pan_max: 615
+    pan_center: 307
+    tilt_min: 0
+    tilt_max: 180
+    tilt_center: 140
+    rel_deadband: 0.05
+    rel_pan_scale: ${TRACK_REL_PAN_SCALE}
+    rel_tilt_scale: ${TRACK_REL_TILT_SCALE}
+    rel_pan_max_step: ${TRACK_REL_PAN_MAX_STEP}
+    rel_tilt_max_step: ${TRACK_REL_TILT_MAX_STEP}
+    cont_pan_step: ${TRACK_CONT_PAN_STEP}
+    cont_tilt_step: ${TRACK_CONT_TILT_STEP}
+    default_speed: ${DEFAULT_SPEED}
+    abs_chunk_pan: ${PARK_ABS_CHUNK_PAN}
+    abs_chunk_tilt: ${PARK_ABS_CHUNK_TILT}
+    command_timeout: 10.0
+    home_timeout: 180.0
+    parking_strategy: chunked
+    log_level: debug
+    invert_pan: false
+    invert_tilt: false
+
+  - name: backporch
+    enabled: ${BACKPORCH_ENABLED}
+    camera_ip: ${BACKPORCH_IP}
+    camera_user: ${CAMERA_USER}
+    camera_pass: ${CAMERA_PASS}
+    proxy_ip: ${PROXY_IP}
+    listen_host: 0.0.0.0
+    listen_port: ${BACKPORCH_PORT}
+    preset_name: parking
+    motor_backend: run.cgi
+    pan_min: 0
+    pan_max: 615
+    pan_center: 307
+    tilt_min: 0
+    tilt_max: 180
+    tilt_center: 140
+    rel_deadband: 0.05
+    rel_pan_scale: ${TRACK_REL_PAN_SCALE}
+    rel_tilt_scale: ${TRACK_REL_TILT_SCALE}
+    rel_pan_max_step: ${TRACK_REL_PAN_MAX_STEP}
+    rel_tilt_max_step: ${TRACK_REL_TILT_MAX_STEP}
+    cont_pan_step: ${TRACK_CONT_PAN_STEP}
+    cont_tilt_step: ${TRACK_CONT_TILT_STEP}
+    default_speed: ${DEFAULT_SPEED}
+    abs_chunk_pan: ${PARK_ABS_CHUNK_PAN}
+    abs_chunk_tilt: ${PARK_ABS_CHUNK_TILT}
+    command_timeout: 10.0
+    home_timeout: 180.0
+    parking_strategy: chunked
+    log_level: debug
+    invert_pan: false
+    invert_tilt: false

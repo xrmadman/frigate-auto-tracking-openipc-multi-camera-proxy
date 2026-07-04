@@ -1,0 +1,10 @@
+services:
+  camproxy:
+    build: .
+    container_name: camproxy
+    restart: unless-stopped
+    network_mode: host
+    env_file:
+      - .env
+    volumes:
+      - ./data:/app/data
